@@ -1,0 +1,58 @@
+{
+    "##": "",
+    "version": "0.2.8",
+    "description": "",
+    "homepage": "https://terminal.elygpui.com",
+    "license": "",
+    "notes": "一个由 Rust 开发的精致的跨平台终端工具",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v0.2.8/ELYTerminal-0.2.8-windows-x86_64.zip",
+            "hash": "1D41EEF9B58363489B99F62888A1D2B50DD8A2FB4E4AC35764BDB9A18D84B420"
+        }
+    },
+    "shortcuts": [
+        [
+            "elyterminal.exe",
+            "ELYTerminal"
+        ]
+    ],
+    "pre_install": [
+        "$FolderPath = Join-Path $env:APPDATA 'ELYTerminal'",
+        "if (Test-Path $FolderPath) {",
+        "    if ((Get-item $FolderPath -Force).LinkType) {",
+        "        return",
+        "    }",
+        "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "    Get-ChildItem -Path $FolderPath -Force | Copy-Item -Destination $persist_dir -Recurse -Force",
+        "    Remove-Item -Path $FolderPath -Recurse -Force",
+        "}",
+        "else {",
+        "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "}",
+        "New-Item -ItemType Junction -Path $FolderPath -Target $persist_dir | Out-Null"
+    ],
+    "pre_uninstall": [
+        "if ($purge) {",
+        "    $FolderPath = Join-Path $env:APPDATA 'ELYTerminal'",
+        "    if (Test-Path $FolderPath) {",
+        "        if ((Get-item $FolderPath -Force).LinkType) {",
+        "            Remove-Item $FolderPath -Force -Recurse",
+        "        }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/ELY-Open-Source/ELYTerminal"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v$version/ELYTerminal-$version-windows-x86_64.zip"
+            }
+        },
+        "hash": {
+            "mode": "download"
+        }
+    }
+}
