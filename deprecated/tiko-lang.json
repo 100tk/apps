@@ -1,0 +1,40 @@
+{
+    "##": "",
+    "version": "01c1f625",
+    "description": "",
+    "homepage": "https://tiko-lang.net",
+    "license": "",
+    "notes": "暂不支持自动更新",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/PaulSquires/tiko-lang/releases/download/toolchain-01c1f625/tiko-windows-x86_64-01c1f625.zip",
+            "hash": "F515F8421633C1A6105A8335C79B52B55800B735C7DC427611FC5A20453F7F7B"
+        }
+    },
+    "pre_install": [
+        "$FolderPath = Join-Path $env:APPDATA 'tkEdit'",
+        "if (Test-Path $FolderPath) {",
+        "    if ((Get-item $FolderPath -Force).LinkType) {",
+        "        return",
+        "    }",
+        "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "    Get-ChildItem -Path $FolderPath -Force | Copy-Item -Destination $persist_dir -Recurse -Force",
+        "    Remove-Item -Path $FolderPath -Recurse -Force",
+        "}",
+        "else {",
+        "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "}",
+        "New-Item -ItemType Junction -Path $FolderPath -Target $persist_dir | Out-Null"
+    ],
+    "pre_uninstall":[
+        "if ($purge) {",
+        "    $FolderPath = Join-Path $env:APPDATA 'tkEdit'",
+        "    if (Test-Path $FolderPath) {",
+        "        if ((Get-item $FolderPath -Force).LinkType) {",
+        "            Remove-Item $FolderPath -Force -Recurse",
+        "        }",
+        "    }",
+        "}"
+    ],
+    "bin": ["tiko-lsp.exe"]
+}

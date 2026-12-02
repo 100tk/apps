@@ -1,0 +1,35 @@
+{
+    "##": "",
+    "version": "1.1.0",
+    "description": "",
+    "homepage": "https://yavascript.suchipi.com",
+    "license": "",
+    "notes": "",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/suchipi/yavascript/releases/download/v1.1.0/yavascript-v1.1.0-x86_64-pc-windows-static.tar.gz",
+            "hash": "9A43A548C880BB32D9DF4808D025CFF3362A03DFACF01822DF130B73124933FB"
+        }
+    },
+    "bin": "",
+    "persist": [
+        "",
+        ""
+    ],
+    "checkver": {
+        "github": "https://github.com/suchipi/yavascript",
+        "url": "",
+        "regex": ""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": ""
+            }
+        },
+        "hash": {
+            "url": "",
+            "regex": ""
+        }
+    }
+}
