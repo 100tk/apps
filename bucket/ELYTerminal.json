@@ -1,7 +1,7 @@
 {
     "##": "",
     "version": "0.2.8",
-    "description": "",
+    "description": "一个由 Rust 开发的精致的跨平台终端工具",
     "homepage": "https://terminal.elygpui.com",
     "license": "",
     "notes": "一个由 Rust 开发的精致的跨平台终端工具",
