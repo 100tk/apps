@@ -1,0 +1,39 @@
+{
+    "##": "This file is a template. Fill the blanks and add or remove fields as necessary.",
+    "version": "0.8.1",
+    "description": "",
+    "homepage": "https://nsh.dev",
+    "license": "Apache-2.0",
+    "notes": "",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/longbridge/nsh/releases/download/v0.8.1/nsh-windows-x86_64.zip",
+            "hash": "8F9F818B5FA36C576ADC910689842FE241C919B59FE4FFF51D45CAACDA79D274"
+        }
+    },
+    "pre_install": "",
+    "installer": {
+        "script": ""
+    },
+    "post_install": [
+        "",
+        ""
+    ],
+    "bin": "bin\\nsh.exe",
+    "env_add_path": [
+        "",
+        ""
+    ],
+    "checkver": "gitub",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": ""
+            }
+        },
+        "hash": {
+            "url": "",
+            "regex": ""
+        }
+    }
+}
