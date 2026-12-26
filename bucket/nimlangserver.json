@@ -1,0 +1,25 @@
+{
+    "##": "",
+    "version": "1.18.0",
+    "description": "Nim 语言服务器",
+    "homepage": "https://nim-lang.github.io/langserver",
+    "license": "MIT",
+    "notes": "Nim 语言服务器",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nim-lang/langserver/releases/download/v1.18.0/nimlangserver-windows-amd64.zip",
+            "hash": "fbe8f121400cd0e243dbcd4397a5c01a73b8a8eabe193df86c1bc1a2c5744af1"
+        }
+    },
+    "bin": "nimlangserver.exe",
+    "checkver": {
+        "github": "https://github.com/nim-lang/langserver"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nim-lang/langserver/releases/download/v$version/nimlangserver-windows-amd64.zip"
+            }
+        }
+    }
+}

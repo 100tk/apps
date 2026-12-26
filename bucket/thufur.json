@@ -1,0 +1,48 @@
+{
+    "##": "",
+    "version": "1.0.0",
+    "description": "",
+    "homepage": "https://thufur.zhs.moe",
+    "license": "",
+    "notes": "具有无缝模式的虚拟机软件",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/zhs852/thufur/releases/download/v1.0.0/Thufur-1.0.0-x64.msix",
+            "hash": ""
+        }
+    },
+    "pre_install": "",
+    "installer": {
+        "script": ""
+    },
+    "post_install": [
+        "",
+        ""
+    ],
+    "uninstaller": {
+        "script": ""
+    },
+    "bin": "",
+    "env_add_path": [
+        "",
+        ""
+    ],
+    "persist": [
+        "",
+        ""
+    ],
+    "checkver": {
+        "github": "https://github.com/zhs852/thufur"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/zhs852/thufur/releases/download/v1.0.0/Thufur-1.0.0-x64.msix"
+            }
+        },
+        "hash": {
+            "url": "",
+            "regex": ""
+        }
+    }
+}
